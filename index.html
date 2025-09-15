@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Humana: História Viva - O Idoso como Protagonista Social</title>
+    <style>
+        :root {
+            --primary: #8E7CC3;
+            --secondary: #6D9EEB;
+            --accent: #E06666;
+            --light: #F9F5EB;
+            --dark: #2C3E50;
+            --text: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1rem;
+        }
+        
+        .logo-symbol {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        
+        nav {
+            background-color: var(--dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        section {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 0.5rem auto;
+        }
+        
+        .contexto {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .catalogo-livros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .livro {
+            background-color: white;
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .livro h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .livro p {
+            color: var(--text);
+            font-style: italic;
+        }
+        
+        .equipe {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .membro {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .membro-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            margin: 0 auto 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .cronograma {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .etapa {
+            display: flex;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .etapa::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .etapa:last-child::before {
+            display: none;
+        }
+        
+        .etapa-marcador {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        
+        .etapa-conteudo {
+            padding-top: 0.8rem;
+        }
+        
+        .impacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .impacto-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .impacto-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .etapa {
+                flex-direction: column;
+            }
+            
+            .etapa-marcador {
+                margin-bottom: 1rem;
+            }
+            
+            .etapa::before {
+                left: 30px;
+                top: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <span class="logo-symbol">📚</span>
+            </div>
+            <div>
+                <h1>Biblioteca Humana: História Viva</h1>
+                <p class="subtitle">O Idoso como Protagonista Social</p>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#contexto">Contexto</a></li>
+            <li><a href="#objetivo">Objetivo</a></li>
+            <li><a href="#metodologia">Metodologia</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#cronograma">Cronograma</a></li>
+            <li><a href="#impacto">Impacto</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="contexto">
+            <h2 class="section-title">Contexto do Projeto</h2>
+            <div class="contexto">
+                <p>O etarismo é um preconceito que afeta diretamente a forma como os idosos são percebidos e valorizados na sociedade. Muitas vezes, a velhice é associada à inutilidade ou incapacidade, quando, na verdade, representa um período de grande riqueza cultural, histórica e afetiva.</p>
+                <p>O conceito de Biblioteca Humana surgiu na Dinamarca em 2000 como uma iniciativa inovadora que transforma pessoas em "livros vivos" que podem ser "emprestados" para conversas individuais ou em pequenos grupos. Esta metodologia combate preconceitos e estereótipos através do diálogo direto e da escuta empática.</p>
+            </div>
+        </section>
+        
+        <section id="objetivo">
+            <h2 class="section-title">Objetivo da Biblioteca Humana</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Promover Valorização</h3>
+                    <p>Criar um espaço de escuta, acolhimento e valorização dos idosos, combatendo o etarismo através do contato direto e humanizado.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3>Intercâmbio Geracional</h3>
+                    <p>Facilitar o intercâmbio intergeracional de conhecimentos e experiências entre idosos e jovens.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🌟</div>
+                    <h3>Demonstrar Sabedoria</h3>
+                    <p>Demonstrar que a velhice é uma fase rica em saberes, memórias e contribuições sociais.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="metodologia">
+            <h2 class="section-title">Metodologia</h2>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Preparação dos "Livros Humanos"</h3>
+                    <p>Seleção de idosos da comunidade, capacitação através de encontros preparatórios e catalogação com fichas contendo título, sinopse e palavras-chave.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Dinâmica da Biblioteca</h3>
+                    <p>Ambiente acolhedor organizado como biblioteca, com empréstimos de 20-30 minutos para conversas individuais ou em pequenos grupos (máximo 3 leitores).</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Processo de Empréstimo</h3>
+                    <p>Check-in para escolha do livro humano, encontro em espaço reservado, registro opcional de impressões e check-out com possibilidade de nova escolha.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="catalogo">
+            <h2 class="section-title">Catálogo de Livros Humanos</h2>
+            <div class="catalogo-livros">
+                <div class="livro">
+                    <h3>Minha Primeira Experiência de Trabalho</h3>
+                    <p>Lições de Persistência</p>
+                </div>
+                
+                <div class="livro">
+                    <h3>Um Acontecimento que Mudou Minha Vida</h3>
+                    <p>Reflexões sobre Resiliência</p>
+                </div>
+                
+                <div class="livro">
+                    <h3>Festas e Tradições da Minha Infância</h3>
+                    <p>Memórias Culturais</p>
+                </div>
+                
+                <div class="livro">
+                    <h3>Momentos de Resistência e Superação</h3>
+                    <p>Histórias de Coragem</p>
+                </div>
+                
+                <div class="livro">
+                    <h3>Amor e Relacionamentos ao Longo dos Anos</h3>
+                    <p>Sabedoria Afetiva</p>
+                </div>
+                
+                <div class="livro">
+                    <h3>Mudanças Sociais que Presenciei</h3>
+                    <p>Testemunha da História</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="equipe">
+            <h2 class="section-title">Estrutura Operacional</h2>
+            <div class="equipe">
+                <div class="membro">
+                    <div class="membro-avatar">👵</div>
+                    <h3>Livros Humanos</h3>
+                    <p>Idosos protagonistas compartilhando suas histórias</p>
+                </div>
+                
+                <div class="membro">
+                    <div class="membro-avatar">👩‍🎓</div>
+                    <h3>Bibliotecários Humanos</h3>
+                    <p>Estudantes que auxiliam na organização e mediação</p>
+                </div>
+                
+                <div class="membro">
+                    <div class="membro-avatar">👨‍🏫</div>
+                    <h3>Facilitadores</h3>
+                    <p>Professores ou profissionais que acompanham o processo</p>
+                </div>
+                
+                <div class="membro">
+                    <div class="membro-avatar">📷</div>
+                    <h3>Documentaristas</h3>
+                    <p>Responsáveis pelo registro audiovisual (com autorização)</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cronograma">
+            <h2 class="section-title">Cronograma</h2>
+            <div class="cronograma">
+                <div class="etapa">
+                    <div class="etapa-marcador">1</div>
+                    <div class="etapa-conteudo">
+                        <h3>Semana 1-2</h3>
+                        <p>Preparação e seleção dos "livros humanos"</p>
+                    </div>
+                </div>
+                
+                <div class="etapa">
+                    <div class="etapa-marcador">2</div>
+                    <div class="etapa-conteudo">
+                        <h3>Semana 3</h3>
+                        <p>Capacitação e catalogação</p>
+                    </div>
+                </div>
+                
+                <div class="etapa">
+                    <div class="etapa-marcador">3</div>
+                    <div class="etapa-conteudo">
+                        <h3>Semana 4</h3>
+                        <p>Implementação da Biblioteca Humana</p>
+                    </div>
+                </div>
+                
+                <div class="etapa">
+                    <div class="etapa-marcador">4</div>
+                    <div class="etapa-conteudo">
+                        <h3>Semana 5</h3>
+                        <p>Sistematização e avaliação dos resultados</p>
+                    </div>
+                </div>
+                
+                <div class="etapa">
+                    <div class="etapa-marcador">5</div>
+                    <div class="etapa-conteudo">
+                        <h3>Semana 6</h3>
+                        <p>Apresentação dos produtos finais</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="impacto">
+            <h2 class="section-title">Impacto Esperado</h2>
+            <div class="impacto-grid">
+                <div class="impacto-item">
+                    <div class="impacto-icon">📉</div>
+                    <h3>Redução de Estereótipos</h3>
+                    <p>Diminuição de visões negativas sobre a velhice através de encontros reais</p>
+                </div>
+                
+                <div class="impacto-item">
+                    <div class="impacto-icon">💎</div>
+                    <h3>Valorização</h3>
+                    <p>Idosos reconhecidos como protagonistas sociais e fontes de conhecimento</p>
+                </div>
+                
+                <div class="impacto-item">
+                    <div class="impacto-icon">🗣️</div>
+                    <h3>Diálogo Intergeracional</h3>
+                    <p>Criação sustentável de espaços de conversa entre gerações</p>
+                </div>
+                
+                <div class="impacto-item">
+                    <div class="impacto-icon">❤️</div>
+                    <h3>Sensibilização</h3>
+                    <p>Conscientização da comunidade para práticas inclusivas ao envelhecimento</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Biblioteca Humana: História Viva</h3>
+                <p>Projeto acadêmico da disciplina Psicologia do Desenvolvimento Adulto/Idoso</p>
+                <p>Profª: Marcela Silva Baccelli</p>
+                <p>Turma: 2025.02</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Email: contato@bibliotecahumanahistoriaviva.com</p>
+                <p>Telefone: (XX) XXXX-XXXX</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Produtos Finais</h3>
+                <p>Catálogo permanente dos livros humanos</p>
+                <p>Livro de impressões dos leitores</p>
+                <p>Registro audiovisual e exposição fotográfica</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Biblioteca Humana: História Viva - Todos os direitos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
